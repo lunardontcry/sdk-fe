@@ -8,13 +8,7 @@
 <meta name="theme-color" content="#09090a">
 <link rel="icon" href="assets/Icon.png">
 <style>
-/*
-VOICE: тизер, коротко и с атмосферой
-IDEA: окно About из самого SDK, только с обратным отсчётом
-PICTURE: логотип с искрами и знаком радиации, большой таймер
-COLOUR and TYPE: тема Lunar (#09090a, #d12933, #e6e6eb), шрифт лаунчера + Roboto
-LAYOUT: один экран: лого, 5.0, дата, таймер; ниже три намёка и важное объявление
-*/
+
 @font-face{font-family:"Farkashed";src:url(assets/font.otf) format("opentype");font-display:swap}
 @font-face{font-family:"Roboto";src:url(assets/Roboto-Regular.ttf);font-weight:400;font-display:swap}
 @font-face{font-family:"Roboto";src:url(assets/Roboto-Bold.ttf);font-weight:700;font-display:swap}
@@ -150,7 +144,7 @@ footer .joke{margin-top:8px;font-style:italic;font-size:12px}
 <script>
 {
   // Обратный отсчёт до 11 декабря 2026, 00:00 по местному времени
-  const target = new Date(2026, 11, 11, 0, 0, 0).getTime();
+  const target = new Date(2026, 15, 11, 0, 0, 0).getTime();
   const el = id => document.getElementById(id), pad = n => String(n).padStart(2, "0");
   const tick = () => {
     let left = Math.max(0, Math.floor((target - Date.now()) / 1000));
