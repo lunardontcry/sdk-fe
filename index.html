@@ -103,7 +103,7 @@ footer .joke{margin-top:8px;font-style:italic;font-size:12px}
     <img class="logo" src="assets/Logo.png" alt="X-Ray SDK — Farkashed Edition, Folk Toolkit">
     <div class="soon">Скоро</div>
     <div class="ver">5.0</div>
-    <p class="date">Релиз — <b>15 декабря 2026</b><span>дата примерная</span></p>
+    <p class="date">Релиз — <b>17 декабря 2026</b><span>дата примерная</span></p>
     <div class="timer" id="timer" aria-label="Обратный отсчёт до релиза">
       <div class="cell"><b id="d">--</b><small>дней</small></div>
       <div class="cell"><b id="h">--</b><small>часов</small></div>
@@ -143,8 +143,8 @@ footer .joke{margin-top:8px;font-style:italic;font-size:12px}
 
 <script>
 {
-  // Обратный отсчёт до 11 декабря 2026, 00:00 по местному времени
-  const target = new Date(2026, 15, 11, 0, 0, 0).getTime();
+  // Обратный отсчёт до 17 декабря 2026, 00:00 по местному времени
+  const target = new Date(2026, 11, 17, 0, 0, 0).getTime();
   const el = id => document.getElementById(id), pad = n => String(n).padStart(2, "0");
   const tick = () => {
     let left = Math.max(0, Math.floor((target - Date.now()) / 1000));
