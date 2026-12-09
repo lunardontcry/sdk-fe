@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>X-Ray SDK 5.0 — скоро</title>
-<meta name="description" content="X-Ray SDK Farkashed Edition 5.0 — релиз примерно 11 декабря 2026.">
+<meta name="description" content="X-Ray SDK Farkashed Edition 5.0">
 <meta name="theme-color" content="#09090a">
 <link rel="icon" href="assets/Icon.png">
 <style>
@@ -89,7 +89,7 @@ footer .joke{margin-top:8px;font-style:italic;font-size:12px}
 <body>
 <canvas id="embers"></canvas>
 <div class="glow"></div>
-<audio id="music" src="assets/music.mp3" loop autoplay preload="metadata"></audio>
+<audio id="music" src="assets/music.mp3" loop autoplay preload="auto"></audio>
 
 <main>
   <section class="hero">
@@ -118,8 +118,8 @@ footer .joke{margin-top:8px;font-style:italic;font-size:12px}
   <div class="wrap">
     <div class="hints">
       <div class="panel hint reveal"><h3>Vulkan</h3><p>Новый рендер. Вьюпорт, который больше не тормозит<span class="q">.</span></p></div>
-      <div class="panel hint reveal"><h3>Новый облик</h3><p>Интерфейс переделан с нуля. Подробности в день релиза<span class="q">.</span></p></div>
-      <div class="panel hint reveal"><h3>Одно окно</h3><p>Редакторы больше не живут поодиночке<span class="q">…</span></p></div>
+      <div class="panel hint reveal"><h3>Новый облик</h3><p>Интерфейс полностью переосмыслен<span class="q">.</span></p></div>
+      <div class="panel hint reveal"><h3>Одно окно</h3><p>Новые редакторы и объединение в одном окне<span class="q">…</span></p></div>
     </div>
 
     <div class="panel notice reveal">
@@ -146,21 +146,37 @@ footer .joke{margin-top:8px;font-style:italic;font-size:12px}
 {
   const music = document.getElementById("music");
   music.volume = 1;
+  const interactionEvents = ["pointerdown", "pointerup", "click", "touchend", "keydown"];
 
   const stopWaiting = () => {
-    document.removeEventListener("pointerdown", startOnInteraction);
-    document.removeEventListener("keydown", startOnInteraction);
+    interactionEvents.forEach(type => document.removeEventListener(type, startOnInteraction, true));
+    music.removeEventListener("canplay", play);
+    window.removeEventListener("pageshow", play);
+    window.removeEventListener("focus", play);
+    document.removeEventListener("visibilitychange", playWhenVisible);
   };
-  const play = () => music.play().catch(() => {});
+  const play = () => music.play().catch(error => {
+    if (error.name !== "NotAllowedError" && error.name !== "AbortError") {
+      console.warn("Не удалось запустить фоновую музыку:", error);
+    }
+  });
   const startOnInteraction = event => {
-    if (event.type === "keydown" && (event.repeat || event.ctrlKey || event.altKey || event.metaKey || !["Enter", " "].includes(event.key))) return;
+    if (event.type === "keydown" && (event.repeat || event.ctrlKey || event.altKey || event.metaKey || event.key === "Escape")) return;
     play();
+  };
+  const playWhenVisible = () => {
+    if (!document.hidden) play();
   };
 
   music.addEventListener("playing", stopWaiting);
-  music.addEventListener("error", stopWaiting);
-  document.addEventListener("pointerdown", startOnInteraction);
-  document.addEventListener("keydown", startOnInteraction);
+  music.addEventListener("error", () => {
+    console.warn("Ошибка загрузки фоновой музыки:", music.currentSrc, music.error);
+  });
+  interactionEvents.forEach(type => document.addEventListener(type, startOnInteraction, { capture: true, passive: true }));
+  music.addEventListener("canplay", play);
+  window.addEventListener("pageshow", play);
+  window.addEventListener("focus", play);
+  document.addEventListener("visibilitychange", playWhenVisible);
   play();
 }
 
