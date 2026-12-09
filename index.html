@@ -89,6 +89,7 @@ footer .joke{margin-top:8px;font-style:italic;font-size:12px}
 <body>
 <canvas id="embers"></canvas>
 <div class="glow"></div>
+<audio id="music" src="assets/music.mp3" loop autoplay preload="metadata"></audio>
 
 <main>
   <section class="hero">
@@ -142,6 +143,27 @@ footer .joke{margin-top:8px;font-style:italic;font-size:12px}
 </footer>
 
 <script>
+{
+  const music = document.getElementById("music");
+  music.volume = 1;
+
+  const stopWaiting = () => {
+    document.removeEventListener("pointerdown", startOnInteraction);
+    document.removeEventListener("keydown", startOnInteraction);
+  };
+  const play = () => music.play().catch(() => {});
+  const startOnInteraction = event => {
+    if (event.type === "keydown" && (event.repeat || event.ctrlKey || event.altKey || event.metaKey || !["Enter", " "].includes(event.key))) return;
+    play();
+  };
+
+  music.addEventListener("playing", stopWaiting);
+  music.addEventListener("error", stopWaiting);
+  document.addEventListener("pointerdown", startOnInteraction);
+  document.addEventListener("keydown", startOnInteraction);
+  play();
+}
+
 {
   // Обратный отсчёт до 17 декабря 2026, 00:00 по местному времени
   const target = new Date(2026, 11, 17, 0, 0, 0).getTime();
