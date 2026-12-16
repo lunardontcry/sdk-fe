@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>X-Ray SDK 5.0 — скоро</title>
-<meta name="description" content="X-Ray SDK Farkashed Edition 5.0">
+<title>X-Ray SDK — Farkashed Edition</title>
+<meta name="description" content="X-Ray SDK Farkashed Edition">
 <meta name="theme-color" content="#09090a">
 <link rel="icon" href="assets/Icon.png">
 <style>
@@ -31,21 +31,7 @@ main,footer{position:relative;z-index:2}
 .logo{width:min(720px,92vw);mix-blend-mode:lighten;filter:drop-shadow(0 0 40px rgba(209,41,51,.28));animation:float 7s ease-in-out infinite;
   -webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 75% 70% at 50% 50%,#000 70%,transparent 100%)}
 @keyframes float{50%{transform:translateY(-8px)}}
-.soon{margin-top:-8px;font:700 12px/1 var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--hot)}
-.ver{font:400 clamp(96px,17vw,190px)/.9 var(--display);padding-top:.1em;margin-top:6px;
-  background:linear-gradient(180deg,#ff3b46,#c41d27 60%,#8e1219);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 34px rgba(209,41,51,.4))}
-.date{margin-top:6px;font-size:clamp(17px,2vw,21px);color:var(--ink)}
-.date b{color:#fff}
-.date span{color:var(--ink3);font-size:14px;display:block;margin-top:2px}
-
-.timer{display:flex;gap:10px;margin-top:28px;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)}
-.cell{width:clamp(66px,14vw,96px);padding:12px 0 10px;border-radius:11px;background:linear-gradient(180deg,rgba(230,230,235,.03),rgba(209,41,51,.10));border:1px solid var(--line)}
-.cell b{display:block;font:400 clamp(34px,6vw,50px)/1 var(--display);color:#fff;font-variant-numeric:tabular-nums}
-.cell small{font-size:12px;color:var(--ink3)}
-.done{display:none;margin-top:28px;font:400 34px/1 var(--display);color:#fff}
-
+.release-title{position:relative;font:400 clamp(42px,8vw,88px)/1 var(--display);letter-spacing:.03em;margin-top:8px;background:linear-gradient(180deg,#ff3b46,#c41d27 60%,#8e1219);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(209,41,51,.4))}
 .btn{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:15px 24px;border-radius:11px;font:700 14px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;
   background:linear-gradient(180deg,#e0323c,#b3202a);border:1px solid #ff4b55;color:#fff;box-shadow:0 8px 30px rgba(209,41,51,.45),inset 0 1px 0 rgba(255,255,255,.25);transition:.25s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(209,41,51,.65),inset 0 1px 0 rgba(255,255,255,.25)}
@@ -56,11 +42,20 @@ main,footer{position:relative;z-index:2}
 .panel{position:relative;border-radius:14px;background:var(--panel);border:1px solid var(--line);overflow:hidden;
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.45)}
 .panel::after{content:"";position:absolute;inset:auto 0 0;height:55%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(209,41,51,.10))}
-.hints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.hint{padding:24px 22px 26px}
-.hint h3{font:400 26px/1.05 var(--display);text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px;padding-top:.1em}
-.hint p{font-size:14.5px;color:var(--ink2)}
-.hint .q{color:var(--acc)}
+.hero .btn{position:relative}
+.btn.secondary{margin-top:12px;background:var(--panel);border-color:var(--line2);box-shadow:none;color:var(--ink2);font-size:12px;padding:12px 18px}
+.btn.secondary:hover{color:#fff;border-color:var(--acc)}
+.changelog{padding:clamp(22px,4vw,42px)}
+.changelog::after{display:none}
+.changelog h2,.change-group h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.03em}
+.changelog h2{font-size:clamp(32px,5vw,54px);line-height:1.1;color:#fff;padding-bottom:16px;border-bottom:1px solid var(--line2)}
+.changes{list-style:none;margin-top:16px;color:var(--ink2)}
+.changes li:not(.change-group){position:relative;padding:3px 0 3px 20px}
+.changes li:not(.change-group)::before{content:"";position:absolute;left:2px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.change-group{margin:24px 0 8px;color:var(--ink)}
+.change-group h3{font-size:clamp(22px,3vw,30px);line-height:1.15}
+.changes li.change-sub{margin-left:20px}
+.changes li.change-sub::before{background:var(--ink3)}
 
 .notice{margin-top:14px;padding:26px 28px;display:flex;gap:20px;align-items:flex-start;border-color:rgba(209,41,51,.4)}
 .notice .ic{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:rgba(209,41,51,.16);border:1px solid rgba(209,41,51,.45);color:#ff5a63}
@@ -81,15 +76,14 @@ footer .joke{margin-top:8px;font-style:italic;font-size:12px}
 
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
-@media(max-width:720px){.hints,.authors{grid-template-columns:1fr}.notice{flex-direction:column}}
-@media(max-width:380px){.timer{gap:6px;padding:10px}}
+@media(max-width:720px){.authors{grid-template-columns:1fr}.notice{flex-direction:column}}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <canvas id="embers"></canvas>
 <div class="glow"></div>
-<audio id="music" src="assets/music.mp3" loop autoplay preload="auto"></audio>
 
 <main>
   <section class="hero">
@@ -102,33 +96,121 @@ footer .joke{margin-top:8px;font-style:italic;font-size:12px}
         <circle r="24" fill="#09090a"/><circle r="15"/></g></svg>
     </div>
     <img class="logo" src="assets/Logo.png" alt="X-Ray SDK — Farkashed Edition, Folk Toolkit">
-    <div class="soon">Скоро</div>
-    <div class="ver">5.0</div>
-    <p class="date">Релиз — <b>17 декабря 2026</b><span>дата примерная</span></p>
-    <div class="timer" id="timer" aria-label="Обратный отсчёт до релиза">
-      <div class="cell"><b id="d">--</b><small>дней</small></div>
-      <div class="cell"><b id="h">--</b><small>часов</small></div>
-      <div class="cell"><b id="m">--</b><small>минут</small></div>
-      <div class="cell"><b id="s">--</b><small>секунд</small></div>
-    </div>
-    <div class="done" id="done">Совсем скоро</div>
-    <a class="btn" href="https://discord.gg/vwW3TqS4xB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0015.4 3l-.6 1.3a18 18 0 00-5.6 0L8.6 3a19.6 19.6 0 00-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 006 3l1.3-2.1a12.8 12.8 0 01-2-1l.5-.4a14 14 0 0012.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 006-3c.5-5.2-.8-9.7-3.6-13.7zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Следить в Discord</a>
+    <h1 class="release-title">5.0 - РЕЛИЗ</h1>
+    <a class="btn" href="https://github.com/predvestnikapocalipsisa-hue/SDK-Farkashed-Edition/releases/download/release/x64_Release.7z"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Скачать</a>
+    <a class="btn secondary" href="https://discord.gg/vwW3TqS4xB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0015.4 3l-.6 1.3a18 18 0 00-5.6 0L8.6 3a19.6 19.6 0 00-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 006 3l1.3-2.1a12.8 12.8 0 01-2-1l.5-.4a14 14 0 0012.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 006-3c.5-5.2-.8-9.7-3.6-13.7zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Следить в Discord</a>
   </section>
 
   <div class="wrap">
-    <div class="hints">
-      <div class="panel hint reveal"><h3>Vulkan</h3><p>Новый рендер. Вьюпорт, который больше не тормозит<span class="q">.</span></p></div>
-      <div class="panel hint reveal"><h3>Новый облик</h3><p>Интерфейс полностью переосмыслен<span class="q">.</span></p></div>
-      <div class="panel hint reveal"><h3>Одно окно</h3><p>Новые редакторы и объединение в одном окне<span class="q">…</span></p></div>
-    </div>
+    <section class="panel changelog" aria-labelledby="changes-title">
+      <h2 id="changes-title">Список изменений</h2>
+      <ul class="changes">
+        <li class="change-group"><h3>1. Полная переработка SDK и пользовательского интерфейса</h3></li>
+        <li>Полностью переработан интерфейс SDK и лаунчера.</li>
+        <li>Объединены Level Editor, Actor Editor, Particle Editor, Shader Editor и остальные инструменты в единую рабочую среду.</li>
+        <li>Добавлены переключаемые рабочие пространства: Configs, Scripts, Materials, Dialogs, Interface</li>
+        <li>Доработан Content Browser для всех типов ресурсов проекта.</li>
+        <li>Добавлены вкладки Recent и Favourite в Content Browser.</li>
+        <li>Реализован предпросмотр 3D-моделей непосредственно в Content Browser-е без необходимости использования THM-файлов.</li>
+        <li>Добавлен универсальный Details Inspector для редактирования свойств объектов.</li>
+        <li>Реализован Command Palette для быстрого поиска нужных функций.</li>
+        <li>Расширена поддержка пользовательских расширений интерфейса через XPY API.</li>
+        <li>Переработана система Undo/Redo.</li>
+        <li>Полностью переработан Gizmo и инструменты управления объектами.</li>
+        <li>Переработано визуальное отображение маркеров, объектов и элементов редакторов.</li>
+        <li>Добавлены дополнительные функции для удобного управления объектами и работы в редакторах.</li>
+        <li>Переработан визуал AI сеток и волмарок, как и взаимодействие с ними.</li>
+        <li>Добавлен кастомизируемый Discord RPC.</li>
+        <li class="change-group"><h3>2. Новый графический рендерер — Vulkan</h3></li>
+        <li>Основной рендер SDK переведён с Direct3D 9 на Vulkan.</li>
+        <li>Реализована корректная работа с несколькими мониторами.</li>
+        <li>Добавлена поддержка нескольких независимых вьюпортов (Вкладки).</li>
+        <li>Оптимизирована производительность рендера.</li>
+        <li>Реализован GPU Instancing для повторяющихся объектов.</li>
+        <li>Исправлены проблемы рендеринга некоторых OGF-моделей.</li>
+        <li>Переработана система предпросмотра освещения и теней.</li>
+        <li>Оптимизировано отображение сцен с большим количеством объектов и полигонов.</li>
+        <li>Переработано отображение боксов, шейпов, порталов и прочих объектов.</li>
+        <li class="change-group"><h3>3. Compiler Manager и система компиляции</h3></li>
+        <li>Интегрирован xrCompiler от SkyLoader.</li>
+        <li>Добавлена система кэширования результатов компиляции.</li>
+        <li>Реализованы автоматические исправления геометрии перед компиляцией:</li>
+        <li class="change-sub">Битые полигоны.</li>
+        <li class="change-sub">Некорректные нормали.</li>
+        <li class="change-sub">Отсутствующие материалы.</li>
+        <li class="change-sub">Дублирующиеся вершины.</li>
+        <li>Реализована проверка совместимости ресурсов между версиями X-Ray SDK.</li>
+        <li>Добавлена возможность отмены компиляции без завершения процесса SDK.</li>
+        <li>Реализована возможность открытия уже скомпилированных уровней без необходимости предварительной декомпиляции (ЭКСПЕРИМЕНТАЛЬНО).</li>
+        <li class="change-group"><h3>4. Новые редакторы и инструменты разработки</h3></li>
+        <li class="change-group"><h3>Material Editor</h3></li>
+        <li>Добавлен редактор материалов.</li>
+        <li>Реализован список текстур и самих материалов, с их бамп-картами.</li>
+        <li>Реализованы создание и дублирование материалов.</li>
+        <li>Добавлена генерация бамп-карт.</li>
+        <li class="change-group"><h3>Script Editor</h3></li>
+        <li>Разработан встроенный редактор скриптов.</li>
+        <li>Добавлена подсветка синтаксиса LuaJIT.</li>
+        <li>Реализовано автодополнение функций X-Ray API.</li>
+        <li>Добавлен переход к определению функций и поиск ссылок.</li>
+        <li>Реализован Lua Debugger.</li>
+        <li>Добавлен Hot Reload для поддерживаемых скриптов и ресурсов.</li>
+        <li class="change-group"><h3>Configs Editor</h3></li>
+        <li>Разработан встроенный редактор LTX-конфигураций.</li>
+        <li>Реализована проверка синтаксиса.</li>
+        <li>Добавлена проверка наследования секций и ссылок между конфигурациями.</li>
+        <li>Реализовано визуальное сравнение конфигураций.</li>
+        <li class="change-group"><h3>Dialog Editor</h3></li>
+        <li>Разработан визуальный редактор диалогов в веточном виде.</li>
+        <li>Добавлена проверка условий и переходов.</li>
+        <li>Реализован поиск недостижимых ветвей диалогов.</li>
+        <li class="change-group"><h3>GUI Editor</h3></li>
+        <li>Реализован GUI Editor для редактирования игровых интерфейсов.</li>
+        <li>Добавлена поддержка нативных элементов интерфейса OGSR.</li>
+        <li class="change-group"><h3>Terrain и Environment Tools</h3></li>
+        <li>Реализована основа инструментов скульптинга террейна:</li>
+        <li>Добавлена возможность генерации масок на основе существующих локаций.</li>
+        <li>Добавлены инструменты для наполнения локаций растительностью.</li>
+        <li>Реализованы инструменты для размещения заборов.</li>
+        <li>Добавлены инструменты рисования дорог и троп.</li>
+        <li>Оптимизирована автоматическая генерация LOD для статической геометрии.</li>
+        <li class="change-group"><h3>5. Поддержка форматов и совместимость</h3></li>
+        <li>Добавлена поддержка форматов: ЧН и ЗП.</li>
+        <li>Добавлен встроенный Dependency Scanner для поиска отсутствующих ресурсов.</li>
+        <li>Реализована проверка совместимости ресурсов между версиями X-Ray SDK.</li>
+        <li>Переработана сериализация данных редактора.</li>
+        <li>Добавлено кэширование метаданных и предпросмотров без необходимости использования THM-файлов.</li>
+        <li>Переработана загрузка ресурсов с использованием асинхронной инициализации.</li>
+        <li>Сокращено количество промежуточных файлов SDK.</li>
+        <li>Сокращено количество обязательных внешних зависимостей.</li>
+        <li class="change-group"><h3>6. Ядро SDK и техническая инфраструктура</h3></li>
+        <li>Доработана система логирования.</li>
+        <li>Разделены уровни логирования: Debug, Info, Warning, Error и Fatal.</li>
+        <li>Реализована фильтрация логов по категориям и подсистемам.</li>
+        <li>Добавлено автоматическое сохранение Crash Dump и диагностического отчёта.</li>
+        <li>Улучшена диагностика критических ошибок, в том числе случаев, когда краш сопровождается только x0*-логами.</li>
+        <li>Обновлены Python/C++ API, расширен доступ к объектам сцены, материалам, ресурсам и компонентам редактора.</li>
+        <li>Реализовано разделение интерфейса редактора, игровой логики и движковых секций через модульные API.</li>
+        <li>Подготовлена архитектура SDK к дальнейшему расширению без необходимости переработки основного ядра.</li>
+        <li class="change-group"><h3>7. Профилирование и оптимизация</h3></li>
+        <li>Реализован встроенный CPU/GPU Profiler.</li>
+        <li>Реализован Memory Profiler для отслеживания потребления оперативной памяти.</li>
+        <li>Добавлен анализ времени загрузки ресурсов.</li>
+        <li>Добавлен поиск утечек памяти в поддерживаемых подсистемах.</li>
+        <li>Переделана визуализация маршрутов NPC.</li>
+        <li>Реализован экспорт отчётов профилирования.</li>
+        <li>Оптимизирована загрузка и отображение больших локаций.</li>
+        <li>Переработана система управления ресурсами и их инициализацией.</li>
+        <li>Генератор AI сетки более не ограничен по размерам локации. (ЭКСПЕРИМЕНТАЛЬНО)</li>
+        <li class="change-group"><h3>8. Улучшения и исправления</h3></li>
+        <li>Переработано управление SDK с помощью кейбиндов.</li>
+        <li>Улучшены масштабирование, изменение чувствительности камеры и перемещение по Viewport.</li>
+        <li>Исправлен ряд проблем с отображением объектов и вспомогательных элементов.</li>
+        <li>Все основные редакторы объединены в одном окне.</li>
+        <li>Существенно расширены возможности работы с геометрией, материалами, ресурсами и игровыми скриптами.</li>
+      </ul>
+    </section>
 
-    <div class="panel notice reveal">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
-      <div>
-        <h2>Исходный код закрывается</h2>
-        <p>Перед выходом 5.0 репозиторий SDK на GitHub будет закрыт, и исходники станут недоступны. Новости о релизе публикуем в Discord.</p>
-      </div>
-    </div>
 
     <div class="authors">
       <div class="panel author reveal"><img src="assets/zarya.jpg" alt="Аватар Zarya'k"><div><h3>Zarya'k</h3><p>Автор проекта</p></div></div>
@@ -144,63 +226,12 @@ footer .joke{margin-top:8px;font-style:italic;font-size:12px}
 
 <script>
 {
-  const music = document.getElementById("music");
-  music.volume = 1;
-  const interactionEvents = ["pointerdown", "pointerup", "click", "touchend", "keydown"];
-
-  const stopWaiting = () => {
-    interactionEvents.forEach(type => document.removeEventListener(type, startOnInteraction, true));
-    music.removeEventListener("canplay", play);
-    window.removeEventListener("pageshow", play);
-    window.removeEventListener("focus", play);
-    document.removeEventListener("visibilitychange", playWhenVisible);
-  };
-  const play = () => music.play().catch(error => {
-    if (error.name !== "NotAllowedError" && error.name !== "AbortError") {
-      console.warn("Не удалось запустить фоновую музыку:", error);
-    }
-  });
-  const startOnInteraction = event => {
-    if (event.type === "keydown" && (event.repeat || event.ctrlKey || event.altKey || event.metaKey || event.key === "Escape")) return;
-    play();
-  };
-  const playWhenVisible = () => {
-    if (!document.hidden) play();
-  };
-
-  music.addEventListener("playing", stopWaiting);
-  music.addEventListener("error", () => {
-    console.warn("Ошибка загрузки фоновой музыки:", music.currentSrc, music.error);
-  });
-  interactionEvents.forEach(type => document.addEventListener(type, startOnInteraction, { capture: true, passive: true }));
-  music.addEventListener("canplay", play);
-  window.addEventListener("pageshow", play);
-  window.addEventListener("focus", play);
-  document.addEventListener("visibilitychange", playWhenVisible);
-  play();
-}
-
-{
-  // Обратный отсчёт до 17 декабря 2026, 00:00 по местному времени
-  const target = new Date(2026, 11, 17, 0, 0, 0).getTime();
-  const el = id => document.getElementById(id), pad = n => String(n).padStart(2, "0");
-  const tick = () => {
-    let left = Math.max(0, Math.floor((target - Date.now()) / 1000));
-    if (!left) { el("timer").style.display = "none"; el("done").style.display = "block"; return; }
-    el("d").textContent = Math.floor(left / 86400); left %= 86400;
-    el("h").textContent = pad(Math.floor(left / 3600)); left %= 3600;
-    el("m").textContent = pad(Math.floor(left / 60));
-    el("s").textContent = pad(left % 60);
-    setTimeout(tick, 1000 - Date.now() % 1000);
-  };
-  tick();
-
   // Появление карточек
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
   document.querySelectorAll(".reveal").forEach((r, i) => { r.style.transitionDelay = (i % 3) * 80 + "ms"; io.observe(r); });
 
   // Искры, как SDKBackdrop::Embers
-  const cv = el("embers"), cx = cv.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1);
+  const cv = document.getElementById("embers"), cx = cv.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1);
   let W, H;
   const resize = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
   resize(); addEventListener("resize", resize);
